@@ -1,0 +1,15 @@
+{% extends "football/base.html" %}
+{% block title %}Турниры{% endblock %}
+{% block content %}
+<h2>Турниры</h2>
+<div class="items-grid">
+  {% for tournament in tournaments %}
+    <div class="item-card">
+      <h3>{{ tournament.name }}</h3>
+      <p>Дата: {{ tournament.date }}</p>
+    </div>
+  {% empty %}
+    <p>Нет турниров.</p>
+  {% endfor %}
+</div>
+{% endblock %}

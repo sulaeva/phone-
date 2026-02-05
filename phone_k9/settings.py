@@ -38,7 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'phones',
-    'rest_framework'
+    'rest_framework',
+    'football',
+    'book_kg',
+    'drf_yasg',
 ]
 
 MIDDLEWARE = [

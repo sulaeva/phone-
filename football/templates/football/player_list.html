@@ -1,0 +1,23 @@
+{% extends "football/base.html" %}
+{% block title %}Игроки{% endblock %}
+{% block content %}
+<h2>Игроки</h2>
+<div class="items-grid">
+  {% for player in players %}
+    <div class="item-card">
+      <h3>{{ player.name }}</h3>
+      <p>Команда: {{ player.team.name }}</p>
+      <p>Возраст: {{ player.age }}</p>
+      <!-- Убрали тренера — его нет в модели -->
+      {% if player.position %}
+        <p>Позиция: {{ player.position }}</p>
+      {% endif %}
+      {% if player.img %}
+        <img src="{{ player.img.url }}" alt="{{ player.name }}" class="player-img">
+      {% endif %}
+    </div>
+  {% empty %}
+    <p>Нет игроков.</p>
+  {% endfor %}
+</div>
+{% endblock %}

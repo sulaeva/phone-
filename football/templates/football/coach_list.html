@@ -1,0 +1,15 @@
+{% extends "football/base.html" %}
+{% block title %}Тренеры{% endblock %}
+{% block content %}
+<h2>Тренеры</h2>
+<div class="items-grid">
+  {% for coach in coaches %}
+    <div class="item-card">
+      <h3>{{ coach.name }}</h3>
+      <p>Возраст: {{ coach.age }}</p>
+    </div>
+  {% empty %}
+    <p>Нет тренеров.</p>
+  {% endfor %}
+</div>
+{% endblock %}
